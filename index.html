@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cahier de TP — Algorithmes et Structures de Données</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a2744;
+            --gold: #c8922a;
+            --gold2: #e8b84b;
+            --blue: #3b6fd4;
+            --green: #2d9e75;
+            --red: #c0392b;
+            --purple: #7c3aed;
+            --orange: #d97706;
+            --teal: #0891b2;
+            --bg: #fafaf7;
+            --bg2: #f3f2ec;
+            --bg3: #eceae0;
+            --text: #1c1c1c;
+            --text2: #444;
+            --text3: #777;
+            --border: #d8d5c8;
+            --code-bg: #1e2438;
+            --cg: #87d996;
+            --cb: #7ec8e3;
+            --co: #f0a06a;
+            --cp: #c99ef0;
+            --cy: #f0d97a;
+            --cc: #6b7aaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg)
+        }
+
+        @media print {
+            .pb {
+                page-break-before: always
+            }
+        }
+
+        /* COVER */
+        .cover {
+            background: var(--navy);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden
+        }
+
+        .cov-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--teal)
+        }
+
+        .cov-tri {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: var(--teal);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            opacity: .5
+        }
+
+        .cov-tri2 {
+            position: absolute;
+            bottom: 0;
+            left: 60px;
+            width: 200px;
+            height: 200px;
+            background: var(--gold);
+            clip-path: polygon(0 100%, 0 0, 100% 100%);
+            opacity: .18
+        }
+
+        .cov-hd {
+            padding: 36px 56px 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .cov-logo {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, .1);
+            border: 2px solid rgba(0, 180, 180, .35);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: #5ee8e8
+        }
+
+        .cov-inst {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            opacity: .65;
+            line-height: 1.6
+        }
+
+        .cov-body {
+            flex: 1;
+            padding: 48px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1
+        }
+
+        .cov-type {
+            font-size: 10px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: #5ee8e8;
+            margin-bottom: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .cov-type::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: #5ee8e8
+        }
+
+        .cov-rule {
+            width: 72px;
+            height: 3px;
+            background: var(--teal);
+            margin: 18px 0 26px
+        }
+
+        .cov-title {
+            font-family: 'Source Serif 4', serif;
+            font-size: 44px;
+            font-weight: 600;
+            line-height: 1.12;
+            margin-bottom: 10px
+        }
+
+        .cov-sub {
+            font-size: 19px;
+            color: #5ee8e8;
+            margin-bottom: 36px
+        }
+
+        .cov-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px
+        }
+
+        .badge {
+            padding: 5px 14px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .badge.t {
+            border-color: #5ee8e8;
+            color: #5ee8e8
+        }
+
+        .cov-stats {
+            display: flex;
+            gap: 48px
+        }
+
+        .stat label {
+            display: block;
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #5ee8e8;
+            opacity: .75;
+            margin-bottom: 4px
+        }
+
+        .stat span {
+            font-size: 26px;
+            font-weight: 700;
+            font-family: 'Source Serif 4', serif
+        }
+
+        .stat small {
+            font-size: 12px;
+            opacity: .55;
+            margin-left: 4px
+        }
+
+        .cov-ft {
+            padding: 20px 56px;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            opacity: .5
+        }
+
+        /* CHAPTER BANNER */
+        .ch-ban {
+            color: white;
+            padding: 40px 64px 36px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px
+        }
+
+        .ch-ban.tp1 {
+            background: linear-gradient(135deg, #1a2744 0%, #1a3a4a 100%)
+        }
+
+        .ch-ban.tp2 {
+            background: linear-gradient(135deg, #1a2744 0%, #2a1a44 100%)
+        }
+
+        .ch-ban.tp3 {
+            background: linear-gradient(135deg, #1a2744 0%, #1a3a2a 100%)
+        }
+
+        .ch-ban.tp4 {
+            background: linear-gradient(135deg, #1a2744 0%, #44241a 100%)
+        }
+
+        .ch-ban.tp5 {
+            background: linear-gradient(135deg, #1a2744 0%, #3a1a44 100%)
+        }
+
+        .ch-ban.tp6 {
+            background: linear-gradient(135deg, #1a2744 0%, #1a2a44 100%)
+        }
+
+        .ch-ban::after {
+            content: attr(data-n);
+            position: absolute;
+            right: 56px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Source Serif 4', serif;
+            font-size: 110px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, .05);
+            pointer-events: none
+        }
+
+        .ch-lbl {
+            font-size: 9.5px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #5ee8e8;
+            opacity: .85;
+            margin-bottom: 8px
+        }
+
+        .ch-title {
+            font-family: 'Source Serif 4', serif;
+            font-size: 26px;
+            font-weight: 600
+        }
+
+        .ch-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .5);
+            max-width: 520px;
+            margin-top: 8px
+        }
+
+        .ch-info {
+            display: flex;
+            gap: 32px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, .1)
+        }
+
+        .ci label {
+            font-size: 9px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .45);
+            display: block;
+            margin-bottom: 3px
+        }
+
+        .ci span {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .85)
+        }
+
+        /* PAGE WRAP */
+        .page {
+            padding: 40px 64px;
+            max-width: 960px;
+            margin: 0 auto
+        }
+
+        /* TP CARD */
+        .tp-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .04)
+        }
+
+        .tp-hd {
+            padding: 16px 22px 12px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px
+        }
+
+        .tp-hl {
+            flex: 1
+        }
+
+        .tp-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: white;
+            background: var(--navy);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 7px
+        }
+
+        .tp-title {
+            font-family: 'Source Serif 4', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.3
+        }
+
+        .tp-meta {
+            display: flex;
+            gap: 7px;
+            margin-top: 7px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .tag {
+            font-size: 10.5px;
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-weight: 500
+        }
+
+        .tc {
+            background: #fff0e0;
+            color: #a05a10;
+            border: 1px solid #f5c87a
+        }
+
+        .ts {
+            background: #e8f0ff;
+            color: #1a4080;
+            border: 1px solid #a8c0f5
+        }
+
+        .ti {
+            background: #e8fff5;
+            color: #0a5a30;
+            border: 1px solid #7df0b0
+        }
+
+        .tf {
+            background: #f5e8ff;
+            color: #5a1a8a;
+            border: 1px solid #c4a8f5
+        }
+
+        .tt {
+            background: #fff5e8;
+            color: #8a4a10;
+            border: 1px solid #f5c490
+        }
+
+        .tch {
+            background: #e8f8ff;
+            color: #0a4a6a;
+            border: 1px solid #90d4f5
+        }
+
+        .diff {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text3)
+        }
+
+        .dd {
+            display: flex;
+            gap: 3px
+        }
+
+        .d {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--border)
+        }
+
+        .d.e {
+            background: var(--green)
+        }
+
+        .d.m {
+            background: var(--orange)
+        }
+
+        .d.h {
+            background: var(--red)
+        }
+
+        .tp-body {
+            padding: 18px 22px
+        }
+
+        /* BOXES */
+        .obj-box {
+            background: #f0f4ff;
+            border: 1px solid #c8d4f0;
+            border-left: 4px solid var(--blue);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            margin-bottom: 16px
+        }
+
+        .obj-lbl {
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 700;
+            margin-bottom: 5px
+        }
+
+        .obj-txt {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.65
+        }
+
+        .rem-box {
+            background: #fff8e6;
+            border: 1px solid #e8c97a;
+            border-left: 4px solid var(--gold);
+            border-radius: 0 8px 8px 0;
+            padding: 11px 15px;
+            margin: 12px 0
+        }
+
+        .rem-lbl {
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .hint-box {
+            background: #fffbf0;
+            border: 1px solid #f0d870;
+            border-left: 4px solid var(--orange);
+            border-radius: 0 8px 8px 0;
+            padding: 11px 15px;
+            margin: 12px 0
+        }
+
+        .hint-lbl {
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--orange);
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .warn-box {
+            background: #fef0ee;
+            border: 1px solid #f5c5be;
+            border-left: 4px solid var(--red);
+            border-radius: 0 8px 8px 0;
+            padding: 11px 15px;
+            margin: 12px 0
+        }
+
+        .warn-lbl {
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .tip-box {
+            background: #edf9f3;
+            border: 1px solid #a8dfc3;
+            border-left: 4px solid var(--green);
+            border-radius: 0 8px 8px 0;
+            padding: 11px 15px;
+            margin: 12px 0
+        }
+
+        .tip-lbl {
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--green);
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        /* TASK LIST */
+        .tl {
+            list-style: none;
+            margin: 0 0 16px
+        }
+
+        .tl li {
+            padding: 7px 0 7px 30px;
+            position: relative;
+            font-size: 13px;
+            color: var(--text2);
+            border-bottom: 1px dashed var(--bg3);
+            line-height: 1.6
+        }
+
+        .tl li:last-child {
+            border-bottom: none
+        }
+
+        .tl li::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 11px;
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border);
+            border-radius: 3px;
+            background: white
+        }
+
+        .tl li.bon::before {
+            border-color: var(--gold)
+        }
+
+        .tl li.bon {
+            color: var(--text3)
+        }
+
+        .bon-tag {
+            font-size: 9px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            margin-right: 5px
+        }
+
+        .tl li strong {
+            color: var(--navy)
+        }
+
+        /* CODE BLOCK */
+        .cb {
+            background: var(--code-bg);
+            border-radius: 10px;
+            margin: 12px 0;
+            overflow: hidden
+        }
+
+        .cb-hd {
+            background: rgba(255, 255, 255, .05);
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, .05)
+        }
+
+        .dots {
+            display: flex;
+            gap: 4px
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%
+        }
+
+        .dot:nth-child(1) {
+            background: #ff5f57
+        }
+
+        .dot:nth-child(2) {
+            background: #ffbd2e
+        }
+
+        .dot:nth-child(3) {
+            background: #28c840
+        }
+
+        .lang {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: rgba(255, 255, 255, .3);
+            letter-spacing: .08em
+        }
+
+        .cb-body {
+            padding: 14px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #e8eaf0;
+            overflow-x: auto;
+            white-space: pre
+        }
+
+        .kw {
+            color: var(--cp)
+        }
+
+        .fn {
+            color: var(--cb)
+        }
+
+        .cm {
+            color: var(--cc);
+            font-style: italic
+        }
+
+        .nm {
+            color: var(--co)
+        }
+
+        .st {
+            color: var(--cg)
+        }
+
+        .op {
+            color: var(--cy)
+        }
+
+        .tp {
+            color: var(--cb)
+        }
+
+        .inc {
+            color: #f0d97a
+        }
+
+        .pp {
+            color: #87d996
+        }
+
+        .str {
+            color: var(--cg)
+        }
+
+        /* TABLE */
+        .tbl-wrap {
+            overflow-x: auto;
+            margin: 12px 0
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        thead tr {
+            background: var(--navy);
+            color: white
+        }
+
+        thead th {
+            padding: 9px 13px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 11.5px;
+            letter-spacing: .04em
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg2)
+        }
+
+        tbody td {
+            padding: 8px 13px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        /* EXPECTED OUTPUT */
+        .expected {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #8b949e
+        }
+
+        .expected .cursor {
+            color: #58a6ff
+        }
+
+        .expected .output {
+            color: #3fb950
+        }
+
+        .expected .prompt {
+            color: #ff7b72
+        }
+
+        .exp-lbl {
+            font-size: 9px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #8b949e;
+            margin-bottom: 8px
+        }
+
+        /* EVAL */
+        .eval-grid {
+            display: grid;
+            grid-template-columns: 1fr 80px;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 16px 0
+        }
+
+        .eval-row {
+            display: contents
+        }
+
+        .eval-row>div {
+            padding: 9px 13px;
+            border-bottom: 1px solid var(--bg3);
+            font-size: 13px
+        }
+
+        .eval-row:last-child>div {
+            border-bottom: none
+        }
+
+        .eval-row.hd>div {
+            background: var(--navy);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .04em
+        }
+
+        .eval-row:nth-child(even)>div {
+            background: var(--bg2)
+        }
+
+        .eval-pts {
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
+        /* TWO COL */
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 10px 0
+        }
+
+        .three {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 10px 0
+        }
+
+        /* DIVIDER */
+        .div {
+            height: 1px;
+            background: var(--border);
+            margin: 28px 0
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--text2)
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            background: var(--bg3);
+            color: var(--navy);
+            padding: 1px 5px;
+            border-radius: 3px
+        }
+
+        /* SPEC CARD */
+        .spec-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px
+        }
+
+        .spec-card .sc-lbl {
+            font-size: 9px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 5px
+        }
+
+        .spec-card .sc-val {
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 500
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════ COVER ═══════════════ -->
+    <div class="cover">
+        <div class="cov-bar"></div>
+        <div class="cov-tri"></div>
+        <div class="cov-tri2"></div>
+        <div class="cov-hd">
+            <div class="cov-logo">&gt;_</div>
+            <div class="cov-inst">ISET KASSERINE<br>Département Technologies de l'Informatique</div>
+        </div>
+        <div class="cov-body">
+            <div class="cov-type">Travaux Pratiques — Machine</div>
+            <div class="cov-rule"></div>
+            <div class="cov-title">Cahier de TP<br>Algorithmes &amp; Structures<br>de Données</div>
+            <div class="cov-sub">Implémentation en langage C — Compilation &amp; Tests</div>
+            <div class="cov-badges">
+                <span class="badge t">Concepts de base</span>
+                <span class="badge t">Conditions</span>
+                <span class="badge t">Boucles</span>
+                <span class="badge">Fonctions</span>
+                <span class="badge">Tableaux</span>
+                <span class="badge">Chaînes</span>
+            </div>
+            <div class="cov-stats">
+                <div class="stat"><label>Séances TP</label><span>6<small>séances</small></span></div>
+                <div class="stat"><label>Exercices</label><span>24<small>exercices C</small></span></div>
+                <div class="stat"><label>Mini-Projets</label><span>3<small>projets</small></span></div>
+            </div>
+        </div>
+        <div class="cov-ft">
+            <span>Ahmed Ghodhbani — ahmed.ghodhbeni@gmail.com</span>
+            <span>ISET Kasserine · 2024/2025</span>
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     TP 1 — CONCEPTS DE BASE EN C
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban tp1" data-n="TP1">
+            <div class="ch-lbl">Séance 1 · Travaux Pratiques</div>
+            <div class="ch-title">Prise en main du langage C — Variables &amp; Entrées/Sorties</div>
+            <div class="ch-desc">Premier programme en C, déclaration de variables, scanf/printf, opérateurs
+                arithmétiques et logiques.</div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée</label><span>1h30</span></div>
+                <div class="ci"><label>Environnement</label><span>Code::Blocks / GCC</span></div>
+                <div class="ci"><label>Fichier à créer</label><span>tp1_ex1.c, tp1_ex2.c …</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- TP1 EX1 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP1 — Exercice 1</span>
+                        <div class="tp-title">Mon premier programme C complet</div>
+                        <div class="tp-meta">
+                            <span class="tag tc">Concepts de base</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                    <div class="d"></div>
+                                </div><span>Facile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Créer, compiler et exécuter un programme C qui lit des données et effectue
+                            des calculs simples.</div>
+                    </div>
+                    <ul class="tl">
+                        <li><strong>Étape 1 :</strong> Créer le fichier <code>tp1_ex1.c</code> et saisir la structure
+                            minimale (include, main, return 0)</li>
+                        <li><strong>Étape 2 :</strong> Déclarer les variables : <code>nom[50]</code> (char),
+                            <code>age</code> (int), <code>moyenne</code> (float)</li>
+                        <li><strong>Étape 3 :</strong> Lire le nom, l'âge et la moyenne avec <code>scanf</code></li>
+                        <li><strong>Étape 4 :</strong> Afficher un résumé formaté avec <code>printf</code></li>
+                        <li><strong>Étape 5 :</strong> Calculer et afficher l'année de naissance (2025 - age) et si
+                            l'étudiant est admis (moyenne ≥ 10)</li>
+                    </ul>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Structure de départ</span>
+                        </div>
+                        <div class="cb-body"><span class="inc">#include &lt;stdio.h&gt;</span>
+                            <span class="inc">#include &lt;string.h&gt;</span>
+
+                            <span class="tp">int</span> <span class="fn">main</span>(<span class="tp">void</span>) {
+                            <span class="cm">/* Déclarations */</span>
+                            <span class="tp">char</span> nom[<span class="nm">50</span>];
+                            <span class="tp">int</span> age;
+                            <span class="tp">float</span> moyenne;
+
+                            <span class="cm">/* Saisie */</span>
+                            <span class="fn">printf</span>(<span class="str">"Nom : "</span>);
+                            <span class="fn">scanf</span>(<span class="str">"%s"</span>, nom);
+                            <span class="cm">/* ... compléter ici ... */</span>
+
+                            <span class="cm">/* Affichage */</span>
+                            <span class="fn">printf</span>(<span class="str">"Bonjour %s, vous avez %d ans\n"</span>,
+                            nom, age);
+                            <span class="cm">/* ... compléter ici ... */</span>
+
+                            <span class="kw">return</span> <span class="nm">0</span>;
+                            }
+                        </div>
+                    </div>
+
+                    <div class="expected">
+                        <div class="exp-lbl">Exécution attendue</div><span class="cursor">Nom : </span><span
+                            class="output">Ahmed</span>
+                        <span class="cursor">Age : </span><span class="output">21</span>
+                        <span class="cursor">Moyenne : </span><span class="output">14.5</span>
+                        <span class="output">Bonjour Ahmed, vous avez 21 ans.
+                            Année de naissance : 2004
+                            Statut : ADMIS (moyenne = 14.50/20)</span>
+                    </div>
+
+                    <div class="rem-box">
+                        <div class="rem-lbl">Format printf</div>
+                        <p>Utiliser <code>%d</code> pour int, <code>%f</code> ou <code>%.2f</code> pour float,
+                            <code>%s</code> pour chaîne, <code>\n</code> pour saut de ligne.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP1 EX2 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP1 — Exercice 2</span>
+                        <div class="tp-title">Calculatrice d'opérations entières</div>
+                        <div class="tp-meta">
+                            <span class="tag tc">Concepts de base</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Maîtriser les opérateurs C, les conversions de types et l'affichage
+                            formaté.</div>
+                    </div>
+                    <p>Écrire un programme qui lit deux entiers <code>a</code> et <code>b</code> et affiche :</p>
+                    <ul class="tl">
+                        <li>La somme, la différence, le produit</li>
+                        <li>La division entière (<code>a / b</code>) et le reste (<code>a % b</code>)</li>
+                        <li>La division réelle (transtyper : <code>(float)a / b</code>)</li>
+                        <li>Si b = 0 : afficher un message d'erreur <strong>avant</strong> toute division</li>
+                        <li>La valeur absolue de a-b calculée manuellement (sans fonction abs)</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> Afficher un tableau bien formaté avec
+                            <code>%-15s %5d</code> pour aligner les résultats</li>
+                    </ul>
+
+                    <div class="expected">
+                        <div class="exp-lbl">Exécution attendue (a=17, b=5)</div><span class="output">a = 17, b = 5
+                            +--------------------+-------+
+                            | Somme | 22 |
+                            | Différence | 12 |
+                            | Produit | 85 |
+                            | Division entière | 3 |
+                            | Reste (modulo) | 2 |
+                            | Division réelle | 3.40 |
+                            | |a - b| | 12 |
+                            +--------------------+-------+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP1 EX3 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP1 — Exercice 3</span>
+                        <div class="tp-title">Conversion d'unités</div>
+                        <div class="tp-meta">
+                            <span class="tag tc">Concepts de base</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <p>Écrire un programme qui lit un nombre de <strong>secondes</strong> (entier) et l'affiche en
+                        heures, minutes et secondes.</p>
+                    <p>Exemple : 3726 secondes → <strong>1h 02min 06s</strong></p>
+                    <ul class="tl">
+                        <li>Calculer les heures : <code>total / 3600</code></li>
+                        <li>Calculer les minutes restantes : <code>(total % 3600) / 60</code></li>
+                        <li>Calculer les secondes restantes : <code>total % 60</code></li>
+                        <li>Afficher avec zéros de remplissage pour les minutes/secondes (<code>%02d</code>)</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> Écrire la conversion inverse : lire h, min,
+                            sec et afficher le total en secondes</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     TP 2 — STRUCTURES CONDITIONNELLES EN C
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban tp2" data-n="TP2">
+            <div class="ch-lbl">Séance 2 · Travaux Pratiques</div>
+            <div class="ch-title">Structures Conditionnelles en C</div>
+            <div class="ch-desc">if/else, else if, switch/case — traduction d'algorithmes conditionnels en langage C.
+            </div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée</label><span>1h30</span></div>
+                <div class="ci"><label>Fichiers</label><span>tp2_ex1.c, tp2_ex2.c, tp2_ex3.c</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- TP2 EX1 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP2 — Exercice 1</span>
+                        <div class="tp-title">Calculatrice avec if/else et switch</div>
+                        <div class="tp-meta">
+                            <span class="tag ts">Structures conditionnelles</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                    <div class="d"></div>
+                                </div><span>Facile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Implémenter une calculatrice interactive en C avec <code>switch/case</code>
+                            pour sélectionner l'opération.</div>
+                    </div>
+                    <ul class="tl">
+                        <li>Lire deux réels <code>a</code> et <code>b</code>, puis un caractère opérateur
+                            (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>)</li>
+                        <li>Utiliser <code>switch</code> pour exécuter l'opération correspondante</li>
+                        <li>Pour la division : vérifier avec <code>if</code> que b ≠ 0 avant de diviser</li>
+                        <li>Afficher le résultat formaté : <code>17.0 / 5.0 = 3.40</code></li>
+                        <li>Cas <code>default</code> du switch : afficher "Opérateur inconnu"</li>
+                    </ul>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Structure switch</span>
+                        </div>
+                        <div class="cb-body"><span class="tp">char</span> op;
+                            <span class="fn">scanf</span>(<span class="str">" %c"</span>, &amp;op); <span class="cm">/*
+                                espace avant %c pour ignorer \n résiduel */</span>
+                            <span class="kw">switch</span>(op) {
+                            <span class="kw">case</span> <span class="str">'+'</span>:
+                            <span class="fn">printf</span>(<span class="str">"%.2f + %.2f = %.2f\n"</span>, a, b, a+b);
+                            <span class="kw">break</span>;
+                            <span class="cm">/* ... compléter les autres cas ... */</span>
+                            <span class="kw">default</span>:
+                            <span class="fn">printf</span>(<span class="str">"Opérateur inconnu\n"</span>);
+                            }
+                        </div>
+                    </div>
+                    <div class="warn-box">
+                        <div class="warn-lbl">Attention</div>
+                        <p>Ne pas oublier le <code>break;</code> après chaque <code>case</code>, sinon l'exécution
+                            "tombe" dans le cas suivant (fall-through).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP2 EX2 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP2 — Exercice 2</span>
+                        <div class="tp-title">Bulletin de notes avec mentions</div>
+                        <div class="tp-meta">
+                            <span class="tag ts">Structures conditionnelles</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Utiliser des <code>if/else if/else</code> imbriqués pour classer et
+                            afficher les résultats d'un étudiant.</div>
+                    </div>
+                    <ul class="tl">
+                        <li>Lire 4 notes (Maths, Physique, Informatique, Anglais) entre 0 et 20</li>
+                        <li>Valider chaque note avec <code>if (note &lt; 0 || note > 20)</code> et afficher une erreur
+                            si invalide</li>
+                        <li>Calculer la moyenne avec coefficient (Maths×3, Info×3, Physique×2, Anglais×2) / 10</li>
+                        <li>Afficher la mention : TB (≥16), B (≥14), AB (≥12), P (≥10), Ajourné sinon</li>
+                        <li>Afficher un message de félicitations si moyenne ≥ 14</li>
+                    </ul>
+
+                    <div class="expected">
+                        <div class="exp-lbl">Exécution attendue</div><span class="output">-- BULLETIN DE NOTES --
+                            Maths (coeff 3) : 15.00
+                            Physique (coeff 2) : 12.00
+                            Info (coeff 3) : 18.00
+                            Anglais (coeff 2) : 11.00
+
+                            Moyenne pondérée : 14.50 / 20
+                            Mention : Bien
+                            Résultat : ADMIS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP2 EX3 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP2 — Exercice 3</span>
+                        <div class="tp-title">Jeu de devinette — Si imbriqués</div>
+                        <div class="tp-meta">
+                            <span class="tag ts">Structures conditionnelles</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <p>Le programme choisit un nombre secret <code>secret = 42</code> (constante). L'utilisateur saisit
+                        une valeur et le programme répond :</p>
+                    <ul class="tl">
+                        <li>"Trop petit !" si la valeur est inférieure au secret</li>
+                        <li>"Trop grand !" si la valeur est supérieure</li>
+                        <li>"Bravo ! Vous avez trouvé !" si égal</li>
+                        <li>Afficher aussi l'écart absolu : "Vous étiez à X de la réponse"</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> Utiliser <code>if/else if</code> pour donner
+                            un indice supplémentaire : "Très chaud" si écart &lt; 5, "Chaud" si &lt; 15, "Froid" sinon
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     TP 3 — STRUCTURES ITÉRATIVES EN C
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban tp3" data-n="TP3">
+            <div class="ch-lbl">Séance 3 · Travaux Pratiques</div>
+            <div class="ch-title">Structures Itératives en C</div>
+            <div class="ch-desc">while, do/while, for — Compteurs, accumulateurs, saisie répétée et algorithmes
+                numériques classiques.</div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée</label><span>2h</span></div>
+                <div class="ci"><label>Fichiers</label><span>tp3_ex1.c à tp3_ex4.c</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- TP3 EX1 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP3 — Exercice 1</span>
+                        <div class="tp-title">Saisie sécurisée avec do/while</div>
+                        <div class="tp-meta">
+                            <span class="tag ti">Structures itératives</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                    <div class="d"></div>
+                                </div><span>Facile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Utiliser <code>do/while</code> pour répéter une saisie jusqu'à ce qu'une
+                            valeur valide soit entrée.</div>
+                    </div>
+                    <ul class="tl">
+                        <li>Saisir une note entre 0 et 20 — répéter si invalide avec
+                            <code>do { ... } while(note &lt; 0 || note > 20);</code></li>
+                        <li>Saisir un entier strictement positif — répéter si ≤ 0</li>
+                        <li>Saisir un mot de passe jusqu'à ce qu'il soit identique à "iset2025"</li>
+                    </ul>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — do/while</span>
+                        </div>
+                        <div class="cb-body"><span class="tp">float</span> note;
+                            <span class="kw">do</span> {
+                            <span class="fn">printf</span>(<span class="str">"Saisir une note (0 à 20) : "</span>);
+                            <span class="fn">scanf</span>(<span class="str">"%f"</span>, &amp;note);
+                            <span class="kw">if</span> (note &lt; <span class="nm">0</span> || note > <span
+                                class="nm">20</span>)
+                            <span class="fn">printf</span>(<span class="str">"Note invalide ! Réessayez.\n"</span>);
+                            } <span class="kw">while</span> (note &lt; <span class="nm">0</span> || note > <span
+                                class="nm">20</span>);
+                        </div>
+                    </div>
+                    <div class="tip-box">
+                        <div class="tip-lbl">Bonne pratique</div>
+                        <p><code>do/while</code> garantit au moins une exécution du corps — idéal pour les saisies qui
+                            doivent être faites au moins une fois.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP3 EX2 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP3 — Exercice 2</span>
+                        <div class="tp-title">Tables de multiplication et motifs</div>
+                        <div class="tp-meta">
+                            <span class="tag ti">Structures itératives</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <ul class="tl">
+                        <li><strong>Table de multiplication :</strong> Lire un entier n et afficher sa table de 1 à 10
+                            avec <code>for</code></li>
+                        <li><strong>Triangle d'étoiles :</strong> Lire n et afficher un triangle rectangle de n lignes
+                            (ligne i : i étoiles)</li>
+                        <li><strong>Pyramide centrée :</strong> Afficher une pyramide centrée de n niveaux (espaces +
+                            étoiles)</li>
+                        <li><strong>Tableau de multiplication 10×10 :</strong> Afficher la table complète de 1 à 10 avec
+                            boucles imbriquées et formatage <code>%4d</code></li>
+                    </ul>
+
+                    <div class="expected">
+                        <div class="exp-lbl">Rendu attendu — Pyramide (n=4)</div><span class="output"> *
+                            ***
+                            *****
+                            *******</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP3 EX3 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP3 — Exercice 3</span>
+                        <div class="tp-title">Algorithmes numériques classiques</div>
+                        <div class="tp-meta">
+                            <span class="tag ti">Structures itératives</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <p>Implémenter en C les programmes suivants dans des fichiers séparés :</p>
+                    <ul class="tl">
+                        <li><strong>Factorielle :</strong> Lire n et calculer n! avec une boucle <code>for</code>.
+                            Tester pour n = 0, 5, 10, 20</li>
+                        <li><strong>Suite de Fibonacci :</strong> Afficher les 15 premiers termes (utiliser 3 variables
+                            : a, b, c = a+b)</li>
+                        <li><strong>Puissance entière :</strong> Calculer x^n sans utiliser <code>pow()</code> —
+                            utiliser une boucle for</li>
+                        <li><strong>PGCD :</strong> Implémenter l'algorithme d'Euclide avec <code>while(b != 0)</code>
+                        </li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> <strong>Nombre parfait :</strong> Afficher
+                            tous les nombres parfaits entre 1 et 1000 (double boucle)</li>
+                    </ul>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Algorithme d'Euclide (à compléter)</span>
+                        </div>
+                        <div class="cb-body"><span class="tp">int</span> a, b, r;
+                            <span class="fn">scanf</span>(<span class="str">"%d %d"</span>, &amp;a, &amp;b);
+                            <span class="kw">while</span> (b != <span class="nm">0</span>) {
+                            r = a % b;
+                            a = b;
+                            b = r;
+                            }
+                            <span class="fn">printf</span>(<span class="str">"PGCD = %d\n"</span>, a);
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP3 EX4 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP3 — Exercice 4</span>
+                        <div class="tp-title">Menu interactif répétitif</div>
+                        <div class="tp-meta">
+                            <span class="tag ti">Structures itératives</span>
+                            <span class="tag ts">Conditions</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                </div><span>Difficile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Combiner boucle while, switch et conditions pour créer un menu de calculs
+                            répétable.</div>
+                    </div>
+                    <p>Créer un programme de calculatrice avec un menu qui se répète jusqu'au choix "Quitter" :</p>
+                    <div class="expected">
+                        <div class="exp-lbl">Interface à reproduire</div><span class="output">==== CALCULATRICE ASD ====
+                            1. Factorielle d'un entier
+                            2. Suite de Fibonacci
+                            3. PGCD de deux entiers
+                            4. Vérifier si premier
+                            5. Quitter
+                            Votre choix : </span>
+                    </div>
+                    <ul class="tl">
+                        <li>Utiliser <code>while(choix != 5)</code> pour répéter le menu</li>
+                        <li>Utiliser <code>switch(choix)</code> pour appeler chaque calcul</li>
+                        <li>Valider le choix (doit être entre 1 et 5)</li>
+                        <li>Après chaque calcul, afficher une ligne de séparation et réafficher le menu</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     TP 4 — FONCTIONS & PROCÉDURES EN C
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban tp4" data-n="TP4">
+            <div class="ch-lbl">Séance 4 · Travaux Pratiques</div>
+            <div class="ch-title">Fonctions &amp; Procédures en C</div>
+            <div class="ch-desc">Déclaration, définition et appel de fonctions, passage par valeur et par pointeur
+                (adresse), portée des variables.</div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée</label><span>2h</span></div>
+                <div class="ci"><label>Concepts C</label><span>fonctions, void, pointeurs &amp;</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- TP4 EX1 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP4 — Exercice 1</span>
+                        <div class="tp-title">Bibliothèque de fonctions mathématiques</div>
+                        <div class="tp-meta">
+                            <span class="tag tf">Fonctions</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Écrire et utiliser plusieurs fonctions C avec retour de valeur. Comprendre
+                            prototype, définition et appel.</div>
+                    </div>
+                    <p>Créer <code>tp4_math.c</code> contenant les fonctions suivantes, puis les tester dans
+                        <code>main()</code> :</p>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Prototypes à implémenter</span>
+                        </div>
+                        <div class="cb-body"><span class="cm">/* Prototypes (à écrire avant main) */</span>
+                            <span class="tp">int</span> <span class="fn">valeurAbsolue</span>(<span
+                                class="tp">int</span> x);
+                            <span class="tp">int</span> <span class="fn">max</span>(<span class="tp">int</span> a, <span
+                                class="tp">int</span> b);
+                            <span class="tp">int</span> <span class="fn">min</span>(<span class="tp">int</span> a, <span
+                                class="tp">int</span> b);
+                            <span class="tp">int</span> <span class="fn">pgcd</span>(<span class="tp">int</span> a,
+                            <span class="tp">int</span> b);
+                            <span class="tp">int</span> <span class="fn">ppcm</span>(<span class="tp">int</span> a,
+                            <span class="tp">int</span> b); <span class="cm">/* utilise pgcd */</span>
+                            <span class="tp">long</span> <span class="fn">factorielle</span>(<span class="tp">int</span>
+                            n);
+                            <span class="tp">int</span> <span class="fn">estPremier</span>(<span class="tp">int</span>
+                            n); <span class="cm">/* retourne 1 si premier, 0 sinon */</span>
+                            <span class="tp">float</span> <span class="fn">puissance</span>(<span
+                                class="tp">float</span> x, <span class="tp">int</span> n);
+                        </div>
+                    </div>
+
+                    <ul class="tl">
+                        <li>Implémenter chaque fonction (corps de la fonction)</li>
+                        <li>Dans <code>main()</code> : tester chaque fonction avec au moins 3 appels différents</li>
+                        <li>Afficher un tableau de résultats : <code>pgcd(12,8)=4</code>, <code>ppcm(4,6)=12</code>,
+                            etc.</li>
+                    </ul>
+                    <div class="tip-box">
+                        <div class="tip-lbl">Rappel prototype</div>
+                        <p>Le prototype est la signature de la fonction <strong>sans le corps</strong>, terminée par
+                            <code>;</code>. Il doit être écrit avant <code>main()</code> pour que le compilateur
+                            connaisse la fonction.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP4 EX2 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP4 — Exercice 2</span>
+                        <div class="tp-title">Passage par adresse — Permutation et échange</div>
+                        <div class="tp-meta">
+                            <span class="tag tf">Fonctions</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Comprendre la différence entre passage par valeur et passage par adresse
+                            (pointeurs) en C.</div>
+                    </div>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Passage par valeur VS par adresse</span>
+                        </div>
+                        <div class="cb-body"><span class="cm">/* Passage par VALEUR — ne modifie PAS a et b dans main
+                                */</span>
+                            <span class="kw">void</span> <span class="fn">echange_val</span>(<span class="tp">int</span>
+                            a, <span class="tp">int</span> b) {
+                            <span class="tp">int</span> tmp = a; a = b; b = tmp;
+                            <span class="cm">/* a et b sont des COPIES locales */</span>
+                            }
+
+                            <span class="cm">/* Passage par ADRESSE — modifie bien a et b dans main */</span>
+                            <span class="kw">void</span> <span class="fn">echange_ref</span>(<span class="tp">int</span>
+                            *a, <span class="tp">int</span> *b) {
+                            <span class="tp">int</span> tmp = *a; *a = *b; *b = tmp;
+                            <span class="cm">/* *a accède à la valeur pointée par a */</span>
+                            }
+
+                            <span class="cm">/* Appel : */</span>
+                            <span class="fn">echange_val</span>(x, y); <span class="cm">/* x et y inchangés */</span>
+                            <span class="fn">echange_ref</span>(&amp;x, &amp;y); <span class="cm">/* x et y échangés
+                                */</span>
+                        </div>
+                    </div>
+
+                    <ul class="tl">
+                        <li>Implémenter et tester les deux fonctions, vérifier le comportement dans <code>main()</code>
+                        </li>
+                        <li>Écrire une fonction <code>minMax(a, b, *min, *max)</code> qui calcule simultanément le min
+                            et le max par adresse</li>
+                        <li>Écrire une fonction <code>quotientReste(a, b, *q, *r)</code> qui retourne le quotient et le
+                            reste par adresse</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> Trier 3 entiers a, b, c par ordre croissant
+                            en utilisant la fonction <code>echange_ref</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TP4 EX3 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP4 — Exercice 3</span>
+                        <div class="tp-title">Décomposition d'un problème en sous-fonctions</div>
+                        <div class="tp-meta">
+                            <span class="tag tf">Fonctions</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                </div><span>Difficile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Résoudre un problème complexe par décomposition en sous-fonctions
+                            indépendantes réutilisables.</div>
+                    </div>
+                    <p>Écrire un programme qui affiche tous les <strong>nombres parfaits</strong> entre 1 et N (saisi
+                        par l'utilisateur) en décomposant en 3 fonctions :</p>
+                    <ul class="tl">
+                        <li><strong>Fonction</strong> <code>int sommeDiviseurs(int n)</code> : retourne la somme des
+                            diviseurs stricts de n</li>
+                        <li><strong>Fonction</strong> <code>int estParfait(int n)</code> : retourne 1 si n ==
+                            sommeDiviseurs(n), 0 sinon. Utilise la fonction précédente.</li>
+                        <li><strong>Programme principal :</strong> boucle de 1 à N, appelle <code>estParfait()</code> et
+                            affiche si vrai</li>
+                        <li>Tester avec N = 1000 → les résultats attendus sont 6, 28, 496</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     TP 5 — TABLEAUX EN C
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban tp5" data-n="TP5">
+            <div class="ch-lbl">Séance 5 · Travaux Pratiques</div>
+            <div class="ch-title">Les Tableaux en C</div>
+            <div class="ch-desc">Déclaration, saisie, parcours, recherche, tri et passage de tableaux à des fonctions.
+            </div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée</label><span>2h</span></div>
+                <div class="ci"><label>Concepts C</label><span>tab[], passage de tableau, malloc</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- TP5 EX1 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP5 — Exercice 1</span>
+                        <div class="tp-title">Fonctions génériques sur tableau 1D</div>
+                        <div class="tp-meta">
+                            <span class="tag tt">Tableaux</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Écrire des fonctions qui manipulent des tableaux passés en paramètre, et
+                            comprendre que le tableau est passé par adresse automatiquement.</div>
+                    </div>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Prototypes à implémenter</span>
+                        </div>
+                        <div class="cb-body"><span class="cm">/* Saisie et affichage */</span>
+                            <span class="kw">void</span> <span class="fn">saisirTab</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+                            <span class="kw">void</span> <span class="fn">afficherTab</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+
+                            <span class="cm">/* Statistiques */</span>
+                            <span class="tp">int</span> <span class="fn">somme</span>(<span class="tp">int</span> T[],
+                            <span class="tp">int</span> n);
+                            <span class="tp">float</span> <span class="fn">moyenne</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+                            <span class="tp">int</span> <span class="fn">indiceMax</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+                            <span class="tp">int</span> <span class="fn">indiceMin</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+
+                            <span class="cm">/* Recherche et comptage */</span>
+                            <span class="tp">int</span> <span class="fn">recherche</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n, <span class="tp">int</span> val);
+                            <span class="tp">int</span> <span class="fn">compterPairs</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+
+                            <span class="cm">/* Tri */</span>
+                            <span class="kw">void</span> <span class="fn">triBulles</span>(<span class="tp">int</span>
+                            T[], <span class="tp">int</span> n);
+                        </div>
+                    </div>
+
+                    <ul class="tl">
+                        <li>Implémenter toutes les fonctions</li>
+                        <li>Dans <code>main()</code> : saisir un tableau de 10 entiers, puis appeler toutes les
+                            fonctions et afficher les résultats</li>
+                        <li>Tester avec le tableau : <code>{19, 100, 10, -60, 4, 17, 30, 9, 88, -44}</code></li>
+                    </ul>
+                    <div class="expected">
+                        <div class="exp-lbl">Résultats attendus pour le tableau test</div><span class="output">Tableau :
+                            19 100 10 -60 4 17 30 9 88 -44
+                            Somme : 173
+                            Moyenne : 17.30
+                            Maximum : T[1] = 100
+                            Minimum : T[3] = -60
+                            Pairs : 4 (éléments pairs : 100, 10, -60, 4, 30, 88, -44)
+                            Recherche 30 : trouvé à l'indice 6
+                            Trié : -60 -44 4 9 10 17 19 30 88 100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP5 EX2 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP5 — Exercice 2</span>
+                        <div class="tp-title">Tableau 2D — Matrice et opérations</div>
+                        <div class="tp-meta">
+                            <span class="tag tt">Tableaux</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Manipuler des matrices en C avec des tableaux 2D et des boucles imbriquées.
+                        </div>
+                    </div>
+                    <p>Déclarer une matrice <code>int M[4][4]</code> et écrire les fonctions :</p>
+                    <ul class="tl">
+                        <li><strong>Affichage :</strong> Afficher la matrice sous forme tabulaire avec alignement</li>
+                        <li><strong>Diagonale :</strong> Calculer la somme des éléments de la diagonale principale
+                            (<code>M[i][i]</code>)</li>
+                        <li><strong>Transposée :</strong> Créer et afficher la matrice transposée
+                            (<code>T[j][i] = M[i][j]</code>)</li>
+                        <li><strong>Symétrique :</strong> Vérifier si la matrice est symétrique
+                            (<code>M[i][j] == M[j][i]</code>)</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> <strong>Multiplication de matrices :</strong>
+                            Calculer C = A × B pour deux matrices 3×3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TP5 EX3 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP5 — Exercice 3</span>
+                        <div class="tp-title">Allocation dynamique — malloc/free</div>
+                        <div class="tp-meta">
+                            <span class="tag tt">Tableaux</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                </div><span>Difficile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Créer des tableaux de taille variable avec <code>malloc()</code> et les
+                            libérer avec <code>free()</code>.</div>
+                    </div>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — malloc et free</span>
+                        </div>
+                        <div class="cb-body"><span class="inc">#include &lt;stdlib.h&gt;</span>
+
+                            <span class="tp">int</span> n;
+                            <span class="fn">printf</span>(<span class="str">"Taille du tableau : "</span>);
+                            <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+
+                            <span class="tp">int</span> *T = (<span class="tp">int</span>*) <span
+                                class="fn">malloc</span>(n * <span class="kw">sizeof</span>(<span
+                                class="tp">int</span>));
+                            <span class="kw">if</span> (T == <span class="nm">NULL</span>) {
+                            <span class="fn">printf</span>(<span class="str">"Erreur d'allocation !\n"</span>);
+                            <span class="kw">return</span> <span class="nm">1</span>;
+                            }
+                            <span class="cm">/* utilisation du tableau ... */</span>
+                            <span class="fn">free</span>(T); <span class="cm">/* libération de la mémoire */</span>
+                        </div>
+                    </div>
+
+                    <ul class="tl">
+                        <li>Créer un programme qui lit n (la taille), alloue un tableau avec <code>malloc</code></li>
+                        <li>Saisir n entiers, calculer la somme et la moyenne</li>
+                        <li>Libérer la mémoire avec <code>free()</code> avant la fin</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> Allouer dynamiquement une matrice 2D n×m avec
+                            <code>int **M</code> et une double boucle malloc</li>
+                    </ul>
+                    <div class="warn-box">
+                        <div class="warn-lbl">Important</div>
+                        <p>Toujours vérifier que <code>malloc</code> ne retourne pas <code>NULL</code> (échec
+                            d'allocation). Toujours appeler <code>free()</code> pour éviter les fuites mémoire.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     TP 6 — CHAÎNES DE CARACTÈRES EN C
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban tp6" data-n="TP6">
+            <div class="ch-lbl">Séance 6 · Travaux Pratiques</div>
+            <div class="ch-title">Chaînes de Caractères en C</div>
+            <div class="ch-desc">scanf/gets, string.h, traitement caractère par caractère, fonctions sur chaînes et
+                tableaux de chaînes.</div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée</label><span>2h</span></div>
+                <div class="ci"><label>Includes</label><span>stdio.h, string.h, ctype.h</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- TP6 EX1 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP6 — Exercice 1</span>
+                        <div class="tp-title">Analyse et transformation de chaînes</div>
+                        <div class="tp-meta">
+                            <span class="tag tch">Chaînes</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Parcourir une chaîne caractère par caractère et utiliser les fonctions de
+                            <code>ctype.h</code> pour analyser et transformer.</div>
+                    </div>
+
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Fonctions ctype.h utiles</span>
+                        </div>
+                        <div class="cb-body"><span class="inc">#include &lt;ctype.h&gt;</span>
+                            <span class="fn">isalpha</span>(c) <span class="cm">/* 1 si lettre (a-z, A-Z) */</span>
+                            <span class="fn">isdigit</span>(c) <span class="cm">/* 1 si chiffre (0-9) */</span>
+                            <span class="fn">isupper</span>(c) <span class="cm">/* 1 si majuscule */</span>
+                            <span class="fn">islower</span>(c) <span class="cm">/* 1 si minuscule */</span>
+                            <span class="fn">isspace</span>(c) <span class="cm">/* 1 si espace, \t, \n */</span>
+                            <span class="fn">toupper</span>(c) <span class="cm">/* convertit en majuscule */</span>
+                            <span class="fn">tolower</span>(c) <span class="cm">/* convertit en minuscule */</span>
+                        </div>
+                    </div>
+
+                    <p>Écrire un programme qui lit une phrase et affiche :</p>
+                    <ul class="tl">
+                        <li>Le nombre de lettres, chiffres, espaces et autres caractères</li>
+                        <li>La phrase entièrement en majuscules (sans <code>strupr</code>, utiliser
+                            <code>toupper</code>)</li>
+                        <li>La phrase entièrement en minuscules</li>
+                        <li>La phrase avec la première lettre de chaque mot en majuscule (Title Case)</li>
+                        <li>Le nombre de mots (compter les espaces + 1)</li>
+                    </ul>
+
+                    <div class="expected">
+                        <div class="exp-lbl">Exécution attendue</div><span class="output">Phrase : "bonjour le monde,
+                            2025 !"
+                            Lettres : 16 | Chiffres : 4 | Espaces : 4 | Autres : 2
+                            Majuscules : BONJOUR LE MONDE, 2025 !
+                            Minuscules : bonjour le monde, 2025 !
+                            Title Case : Bonjour Le Monde, 2025 !
+                            Nombre de mots : 4</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP6 EX2 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP6 — Exercice 2</span>
+                        <div class="tp-title">Fonctions personnelles sur chaînes</div>
+                        <div class="tp-meta">
+                            <span class="tag tch">Chaînes</span>
+                            <span class="tag tf">Fonctions</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d"></div>
+                                </div><span>Moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <p>Réécrire les fonctions suivantes <strong>sans utiliser string.h</strong>, puis comparer le
+                        résultat avec la version bibliothèque :</p>
+                    <div class="cb">
+                        <div class="cb-hd">
+                            <div class="dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div><span class="lang">C — Fonctions à implémenter</span>
+                        </div>
+                        <div class="cb-body"><span class="tp">int</span> <span class="fn">myStrlen</span>(<span
+                                class="tp">char</span> *s);
+                            <span class="kw">void</span> <span class="fn">myStrcpy</span>(<span class="tp">char</span>
+                            *dest, <span class="tp">char</span> *src);
+                            <span class="tp">int</span> <span class="fn">myStrcmp</span>(<span class="tp">char</span>
+                            *s1, <span class="tp">char</span> *s2);
+                            <span class="kw">void</span> <span class="fn">myStrcat</span>(<span class="tp">char</span>
+                            *dest, <span class="tp">char</span> *src);
+                            <span class="kw">void</span> <span class="fn">inverser</span>(<span class="tp">char</span>
+                            *s); <span class="cm">/* inversion de chaîne */</span>
+                            <span class="tp">int</span> <span class="fn">estPalindrome</span>(<span
+                                class="tp">char</span> *s); <span class="cm">/* 1 si palindrome */</span>
+                        </div>
+                    </div>
+                    <ul class="tl">
+                        <li>Tester avec : <code>"radar"</code>, <code>"kayak"</code>, <code>"bonjour"</code>,
+                            <code>"abba"</code></li>
+                        <li>Vérifier que vos fonctions donnent les mêmes résultats que celles de <code>string.h</code>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TP6 EX3 -->
+            <div class="tp-card">
+                <div class="tp-hd">
+                    <div class="tp-hl">
+                        <span class="tp-num">TP6 — Exercice 3</span>
+                        <div class="tp-title">Tableau de noms — Tri alphabétique</div>
+                        <div class="tp-meta">
+                            <span class="tag tch">Chaînes</span>
+                            <span class="tag tt">Tableaux</span>
+                            <div class="diff">
+                                <div class="dd">
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                    <div class="d e"></div>
+                                </div><span>Difficile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="obj-box">
+                        <div class="obj-lbl">Objectif</div>
+                        <div class="obj-txt">Combiner tableaux de chaînes, tri et recherche pour gérer une liste de
+                            noms.</div>
+                    </div>
+                    <ul class="tl">
+                        <li>Déclarer <code>char noms[20][50]</code> et lire n noms (n saisi par l'utilisateur)</li>
+                        <li>Afficher la liste originale</li>
+                        <li>Trier par ordre alphabétique avec le tri à bulles + <code>strcmp</code> +
+                            <code>strcpy</code></li>
+                        <li>Rechercher un nom saisi au clavier avec <code>strcmp</code></li>
+                        <li>Afficher le nom le plus long et le plus court (<code>strlen</code>)</li>
+                        <li class="bon"><span class="bon-tag">Bonus</span> Recherche dichotomique sur le tableau trié
+                            (<code>strcmp</code> pour comparer)</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     MINI-PROJETS INTÉGRATEURS
+═══════════════════════════════════════ -->
+    <div class="pb">
+        <div class="ch-ban" style="background:linear-gradient(135deg,#1a2744 0%,#0f2a3a 100%)" data-n="PRJ">
+            <div class="ch-lbl">Projets Intégrateurs</div>
+            <div class="ch-title">Mini-Projets C — ASD</div>
+            <div class="ch-desc">3 projets complets mettant en œuvre tous les concepts du cours : variables, conditions,
+                boucles, fonctions, tableaux et chaînes.</div>
+            <div class="ch-info">
+                <div class="ci"><label>Durée projet 1</label><span>3h</span></div>
+                <div class="ci"><label>Durée projet 2</label><span>4h</span></div>
+                <div class="ci"><label>Durée projet 3</label><span>4h</span></div>
+            </div>
+        </div>
+        <div class="page">
+
+            <!-- PROJECT 1 -->
+            <div class="tp-card" style="border:2px solid var(--navy)">
+                <div class="tp-hd" style="background:var(--navy);color:white">
+                    <div class="tp-hl">
+                        <span class="tp-num" style="background:rgba(255,255,255,.15)">Mini-Projet 1 · Durée 3h</span>
+                        <div class="tp-title" style="color:white">Système de Gestion de Notes Étudiant</div>
+                        <div class="tp-meta">
+                            <span class="tag tc">Conditions</span><span class="tag ti">Boucles</span>
+                            <span class="tag tf">Fonctions</span><span class="tag tt">Tableaux</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="three">
+                        <div class="spec-card">
+                            <div class="sc-lbl">Technologies</div>
+                            <div class="sc-val">Langage C complet</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="sc-lbl">Niveau</div>
+                            <div class="sc-val">⭐⭐ Intermédiaire</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="sc-lbl">Fichier</div>
+                            <div class="sc-val">projet1_notes.c</div>
+                        </div>
+                    </div>
+                    <p><strong>Description :</strong> Créer un programme de gestion des notes pour une classe de N
+                        étudiants (N saisi au départ) ayant 4 matières.</p>
+                    <ul class="tl">
+                        <li>Utiliser deux tableaux globaux : <code>float notes[50][4]</code> et
+                            <code>char noms[50][30]</code></li>
+                        <li>Procédure <code>saisirDonnees(n)</code> : saisir les noms et notes avec validation (0 ≤ note
+                            ≤ 20)</li>
+                        <li>Fonction <code>moyenneEtudiant(notes, i)</code> : calculer la moyenne d'un étudiant</li>
+                        <li>Procédure <code>afficherBulletin(noms, notes, n)</code> : tableau formaté avec nom, notes,
+                            moyenne, mention</li>
+                        <li>Procédure <code>statistiquesClasse(notes, n)</code> : taux réussite, moyenne classe,
+                            meilleur étudiant</li>
+                        <li>Procédure <code>classerEtudiants(noms, notes, n)</code> : trier par ordre décroissant de
+                            moyenne</li>
+                        <li>Menu principal avec do/while : Saisir / Afficher / Statistiques / Classer / Quitter</li>
+                    </ul>
+                    <div class="eval-grid">
+                        <div class="eval-row hd">
+                            <div>Critère</div>
+                            <div class="eval-pts">Pts</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Compilation sans erreur ni warning</div>
+                            <div class="eval-pts">2</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Saisie sécurisée avec validation des notes</div>
+                            <div class="eval-pts">2</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Fonctions correctes (moyennes, statistiques)</div>
+                            <div class="eval-pts">4</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Tri fonctionnel et affichage formaté</div>
+                            <div class="eval-pts">4</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Menu interactif complet</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Qualité du code (commentaires, noms de variables)</div>
+                            <div class="eval-pts">2</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Bonus : sauvegarde dans un fichier .txt</div>
+                            <div class="eval-pts">+3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="tp-card" style="border:2px solid var(--navy)">
+                <div class="tp-hd" style="background:var(--navy);color:white">
+                    <div class="tp-hl">
+                        <span class="tp-num" style="background:rgba(255,255,255,.15)">Mini-Projet 2 · Durée 4h</span>
+                        <div class="tp-title" style="color:white">Mini-Dictionnaire Français-Anglais</div>
+                        <div class="tp-meta">
+                            <span class="tag tch">Chaînes</span>
+                            <span class="tag tt">Tableaux</span>
+                            <span class="tag tf">Fonctions</span>
+                            <span class="tag ti">Boucles</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <div class="three">
+                        <div class="spec-card">
+                            <div class="sc-lbl">Technologies</div>
+                            <div class="sc-val">C + string.h</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="sc-lbl">Niveau</div>
+                            <div class="sc-val">⭐⭐⭐ Avancé</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="sc-lbl">Fichier</div>
+                            <div class="sc-val">projet2_dico.c</div>
+                        </div>
+                    </div>
+                    <p><strong>Description :</strong> Un dictionnaire bidirectionnel FR↔EN stocké dans deux tableaux
+                        parallèles de chaînes.</p>
+                    <ul class="tl">
+                        <li>Deux tableaux : <code>char francais[100][30]</code> et <code>char anglais[100][30]</code>,
+                            initialisés avec 20 paires de mots</li>
+                        <li>Fonction <code>traduire(mot, langSource)</code> : recherche séquentielle + affichage de la
+                            traduction</li>
+                        <li>Procédure <code>ajouterMot(fr, en)</code> : ajouter une nouvelle paire (avec vérification
+                            doublon)</li>
+                        <li>Procédure <code>afficherDico()</code> : lister tous les mots dans un tableau trié
+                            alphabétiquement</li>
+                        <li>Procédure <code>rechercheApproximative(debut)</code> : afficher tous les mots commençant par
+                            une sous-chaîne donnée</li>
+                        <li>Menu : Traduire FR→EN / Traduire EN→FR / Ajouter / Afficher / Quitter</li>
+                    </ul>
+                    <div class="eval-grid">
+                        <div class="eval-row hd">
+                            <div>Critère</div>
+                            <div class="eval-pts">Pts</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Compilation et exécution correcte</div>
+                            <div class="eval-pts">2</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Recherche bidirectionnelle fonctionnelle</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Ajout avec vérification de doublon</div>
+                            <div class="eval-pts">2</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Tri alphabétique correct</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Recherche approximative</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Interface utilisateur claire</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Bonus : chargement depuis un fichier texte</div>
+                            <div class="eval-pts">+4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="tp-card" style="border:2px solid var(--navy)">
+                <div class="tp-hd" style="background:var(--navy);color:white">
+                    <div class="tp-hl">
+                        <span class="tp-num" style="background:rgba(255,255,255,.15)">Mini-Projet 3 · Durée 4h — Projet
+                            Libre</span>
+                        <div class="tp-title" style="color:white">Application C au choix — Projet Libre</div>
+                        <div class="tp-meta">
+                            <span class="tag tc">Tous concepts</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tp-body">
+                    <p><strong>Choisissez une des thématiques suivantes</strong> et développez une application complète
+                        en C :</p>
+                    <ul class="tl">
+                        <li><strong>Jeu du Morpion :</strong> Tableau 3×3 de chars, 2 joueurs, vérification du gagnant
+                            après chaque coup</li>
+                        <li><strong>Calculatrice RPN :</strong> Pile (tableau + indice sommet), opérateurs +, -, *, /,
+                            commandes affichage/quitter</li>
+                        <li><strong>Gestion de stock :</strong> Produits (nom, prix, quantité), ajout, suppression,
+                            recherche, affichage et calcul valeur totale</li>
+                        <li><strong>Cryptage César :</strong> Chiffrer/Déchiffrer un texte avec décalage variable,
+                            analyse de fréquences des lettres</li>
+                    </ul>
+                    <p><strong>Contraintes obligatoires :</strong></p>
+                    <ul class="tl">
+                        <li>Au moins 5 fonctions/procédures séparées</li>
+                        <li>Au moins un tableau (1D ou 2D)</li>
+                        <li>Utilisation de chaînes de caractères</li>
+                        <li>Saisies sécurisées (validation des entrées)</li>
+                        <li>Menu interactif avec boucle</li>
+                        <li>Code commenté et structuré</li>
+                    </ul>
+                    <div class="eval-grid">
+                        <div class="eval-row hd">
+                            <div>Critère</div>
+                            <div class="eval-pts">Pts</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Compilation sans erreurs (gcc -Wall)</div>
+                            <div class="eval-pts">2</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Fonctionnalités correctes et complètes</div>
+                            <div class="eval-pts">5</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Découpage en sous-fonctions</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Gestion des cas d'erreur (saisies invalides)</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Qualité du code et commentaires</div>
+                            <div class="eval-pts">3</div>
+                        </div>
+                        <div class="eval-row">
+                            <div>Originalité et ambition du projet</div>
+                            <div class="eval-pts">4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="text-align:center;padding:36px 0 20px;border-top:1px solid var(--border);color:var(--text3);font-size:12px;margin-top:32px">
+                <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px">Cahier de TP —
+                    Algorithmes et Structures de Données</div>
+                <div>Ahmed Ghodhbani · ISET Kasserine · Département Technologies de l'Informatique · 2024/2025</div>
+                <div style="margin-top:12px;font-size:11px;color:var(--border)">Compiler avec : <strong
+                        style="color:var(--text3)">gcc -Wall -o programme fichier.c</strong></div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
